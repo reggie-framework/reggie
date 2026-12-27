@@ -172,7 +172,7 @@ def SummaryOfErrors(builds, args):
                     paramsWithMultipleValues = [item for item in list(run.parameters.items())[1:] if run.digits[item[0]] > 0]
                     param_str = ", ".join(list(starmap("{}={}".format, paramsWithMultipleValues)))  # skip first index
                     restart_file = command_line.parameters.get('restart_file', None)
-                    if not param_str_old.startswith(param_str) or len(param_str_old) == 0:  # Only print when the parameter set changes
+                    if not (param_str_old + ", ").startswith(param_str + ", ") or len(param_str_old) == 0:  # Only print when the parameter set changes (", " avoids matching "A=1" with "A=10")
                         if restart_file and not run.restart_file_used and restart_file != restart_file_old:  # Add restart file once
                             if len(param_str) > 0:
                                 param_str += ", "
